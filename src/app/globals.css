@@ -1,0 +1,167 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+    --font-sans: var(--font-inter);
+    --font-heading: var(--font-manrope);
+    --color-body: var(--body);
+    --color-body-strong: var(--body-strong);
+    --color-border-soft: var(--border-soft);
+    --color-border-subtle: var(--border-subtle);
+    --color-glow: var(--glow);
+    --color-band: var(--band);
+    --color-band-mid: var(--band-mid);
+    --color-band-mid-strong: var(--band-mid-strong);
+    --color-stage: var(--stage);
+    --color-star: var(--star);
+    --color-photo-well: var(--photo-well);
+    --color-avatar-well: var(--avatar-well);
+    --color-chevron: var(--chevron);
+    --shadow-panel: 0 12px 35px -4px rgb(16 56 38 / 0.08);
+    /* Inner-page palette (Find a wakeel, Our Service, For Lawyers, Blogs), exact Figma fills. */
+    --color-page-inner: #f2fcf2;
+    --color-surface-low: #ecf6ed;
+    --color-surface: #e6f1e7;
+    --color-surface-high: #e1ebe1;
+    --color-pill: #a1f1b7;
+    --color-pill-strong: #94f7b2;
+    --color-green-deep: #1e7042;
+    --color-green-alt: #186c3e;
+    --color-jewel: #16834a;
+    --color-on-pill: #00210e;
+    --color-outline: #6f7a6f;
+    --color-outline-soft: #becabd;
+    --color-scrim: #29332c;
+    --color-track: #dbe5dc;
+    --color-mint-glow: #78db98;
+    --color-mist: #d9e5de;
+    --color-ink-alt: #131e19;
+    --color-alert-bg: #ffdad6;
+    --color-alert: #93000a;
+    /* Lawyer info modal (2282:6528) uses its own slate + green palette. */
+    --color-m-ink: #0f172a;
+    --color-m-strong: #334155;
+    --color-m-body: #475569;
+    --color-m-muted: #64748b;
+    --color-m-chip: #f1f5f9;
+    --color-m-panel: #f8fafc;
+    --color-m-line: #e2e8f0;
+    --color-m-line-strong: #cbd5e1;
+    --color-m-sub: #d1d5db;
+    --color-m-ok-bg: #f0fdf4;
+    --color-m-ok-line: #bbf7d0;
+    --color-m-ok-ink: #166534;
+    --color-m-ok: #15803d;
+    --color-m-ok-bright: #4ade80;
+    --color-m-hero-end: #0c1914;
+    /* Exact Figma drop shadows; Figma's 0 1 2 #000/5% is Tailwind's built-in shadow-xs. */
+    --shadow-brand: 0 4px 14px 0 rgb(0 104 55 / 0.22);
+    --shadow-card: 0 4px 20px -2px rgb(16 56 38 / 0.06);
+    --shadow-elevated: 0 10px 35px 0 rgb(15 23 21 / 0.08);
+    --shadow-elevated-lg: 0 24px 60px 0 rgb(15 23 21 / 0.08);
+    --color-sidebar-ring: var(--sidebar-ring);
+    --color-sidebar-border: var(--sidebar-border);
+    --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+    --color-sidebar-accent: var(--sidebar-accent);
+    --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+    --color-sidebar-primary: var(--sidebar-primary);
+    --color-sidebar-foreground: var(--sidebar-foreground);
+    --color-sidebar: var(--sidebar);
+    --color-chart-5: var(--chart-5);
+    --color-chart-4: var(--chart-4);
+    --color-chart-3: var(--chart-3);
+    --color-chart-2: var(--chart-2);
+    --color-chart-1: var(--chart-1);
+    --color-ring: var(--ring);
+    --color-input: var(--input);
+    --color-border: var(--border);
+    --color-destructive: var(--destructive);
+    --color-accent-foreground: var(--accent-foreground);
+    --color-accent: var(--accent);
+    --color-muted-foreground: var(--muted-foreground);
+    --color-muted: var(--muted);
+    --color-secondary-foreground: var(--secondary-foreground);
+    --color-secondary: var(--secondary);
+    --color-primary-foreground: var(--primary-foreground);
+    --color-primary: var(--primary);
+    --color-popover-foreground: var(--popover-foreground);
+    --color-popover: var(--popover);
+    --color-card-foreground: var(--card-foreground);
+    --color-card: var(--card);
+    --color-foreground: var(--foreground);
+    --color-background: var(--background);
+    /* Radii: Tailwind defaults (4/6/8/12/16/24/9999px) are exactly the set used in Figma, so no overrides. */
+}
+
+/* Wakeel Connect V2 (Light Mode) tokens, read from Figma node 2210:827 via the Figma MCP. */
+:root {
+    --background: #f8faf8;
+    --foreground: #0f1715;
+    --card: #ffffff;
+    --card-foreground: #0f1715;
+    --popover: #ffffff;
+    --popover-foreground: #0f1715;
+    --primary: #006837;
+    --primary-foreground: #ffffff;
+    --secondary: #f1f5f2;
+    --secondary-foreground: #0f1715;
+    --muted: #f1f5f2;
+    --muted-foreground: #647470;
+    --accent: #e8ffe9;
+    --accent-foreground: #006837;
+    --destructive: oklch(0.577 0.245 27.325);
+    --border: #dce4de;
+    --input: #dce4de;
+    --ring: #006837;
+    --body: #4b5553;
+    --body-strong: #374140;
+    --border-soft: #e2e8e4;
+    --border-subtle: #e9efea;
+    --glow: #e0efe6;
+    --band: #eef5f1;
+    --band-mid: #e6efe9;
+    --band-mid-strong: #e2ebe5;
+    --stage: #18231e;
+    --star: #eab308;
+    --photo-well: #f5f5f5;
+    --avatar-well: #e5e5e5;
+    --chevron: #6b7280;
+    --chart-1: oklch(0.87 0 0);
+    --chart-2: oklch(0.556 0 0);
+    --chart-3: oklch(0.439 0 0);
+    --chart-4: oklch(0.371 0 0);
+    --chart-5: oklch(0.269 0 0);
+    --sidebar: oklch(0.985 0 0);
+    --sidebar-foreground: oklch(0.145 0 0);
+    --sidebar-primary: oklch(0.205 0 0);
+    --sidebar-primary-foreground: oklch(0.985 0 0);
+    --sidebar-accent: oklch(0.97 0 0);
+    --sidebar-accent-foreground: oklch(0.205 0 0);
+    --sidebar-border: oklch(0.922 0 0);
+    --sidebar-ring: oklch(0.708 0 0);
+}
+
+/* Inner-page look (Find a wakeel, Our Service, For Lawyers, Blogs: nodes 2282:2621/6607/7638/8285).
+   Each screen keeps its own Figma look, so these override the home tokens inside data-look="inner". */
+[data-look="inner"] {
+    --background: #f2fcf2;
+    --foreground: #151e18;
+    --body: #3f4940;
+    --muted-foreground: #515d57;
+}
+
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+    }
+  body {
+    @apply bg-background text-foreground;
+    }
+  html {
+    @apply font-sans;
+    }
+}

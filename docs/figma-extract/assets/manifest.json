@@ -1,0 +1,154 @@
+{
+ "modal": {
+  "node": "2282:6528",
+  "images": {
+   "95ccee2b": "95ccee2b.jpg",
+   "4da96a74": "4da96a74.png"
+  },
+  "svgs": [],
+  "svgTruncated": false
+ },
+ "for-lawyers": {
+  "node": "2282:7638",
+  "images": {
+   "3214e6b1": "3214e6b1.jpg",
+   "4ae98f83": "4ae98f83.png",
+   "1537d961": "1537d961.jpg",
+   "ee151678": "ee151678.png"
+  },
+  "svgs": [
+   "icon-01.svg",
+   "icon-02.svg",
+   "icon-03.svg",
+   "icon-04.svg",
+   "icon-05.svg",
+   "icon-06.svg",
+   "icon-07.svg",
+   "icon-08.svg",
+   "icon-09.svg",
+   "icon-10.svg",
+   "icon-11.svg",
+   "icon-12.svg",
+   "icon-13.svg",
+   "icon-14.svg",
+   "icon-15.svg",
+   "icon-16.svg",
+   "icon-17.svg",
+   "icon-18.svg",
+   "icon-19.svg",
+   "icon-20.svg"
+  ],
+  "svgTruncated": true
+ },
+ "find-a-wakeel": {
+  "node": "2282:2621",
+  "images": {
+   "ee151678": "ee151678.png",
+   "d369e40d": "d369e40d.jpg",
+   "841e08c2": "841e08c2.jpg",
+   "9c3f9c75": "9c3f9c75.jpg",
+   "4ae98f83": "4ae98f83.png",
+   "c198dba6": "c198dba6.jpg"
+  },
+  "svgs": [
+   "icon-01.svg",
+   "icon-02.svg",
+   "icon-03.svg",
+   "icon-04.svg",
+   "icon-05.svg",
+   "icon-06.svg",
+   "icon-07.svg",
+   "icon-08.svg",
+   "icon-09.svg",
+   "icon-10.svg",
+   "icon-11.svg",
+   "icon-12.svg",
+   "icon-13.svg",
+   "icon-14.svg",
+   "icon-15.svg",
+   "icon-16.svg",
+   "icon-17.svg",
+   "icon-18.svg",
+   "icon-19.svg",
+   "icon-20.svg"
+  ],
+  "svgTruncated": true
+ },
+ "blogs": {
+  "node": "2282:8285",
+  "images": {
+   "4ae98f83": "4ae98f83.png",
+   "6a364fde": "6a364fde.jpg",
+   "8a29f561": "8a29f561.jpg",
+   "e1b35ff6": "e1b35ff6.jpg",
+   "b7652c75": "b7652c75.jpg",
+   "ee151678": "ee151678.png",
+   "f38a69b2": "f38a69b2.jpg",
+   "2680ed3d": "2680ed3d.jpg",
+   "3f83ed3a": "3f83ed3a.jpg"
+  },
+  "svgs": [
+   "icon-01.svg",
+   "icon-02.svg",
+   "icon-03.svg",
+   "icon-04.svg",
+   "icon-05.svg",
+   "icon-06.svg",
+   "icon-07.svg",
+   "icon-08.svg",
+   "icon-09.svg",
+   "icon-10.svg",
+   "icon-11.svg",
+   "icon-12.svg",
+   "icon-13.svg",
+   "icon-14.svg",
+   "icon-15.svg",
+   "icon-16.svg",
+   "icon-17.svg",
+   "icon-18.svg",
+   "icon-19.svg"
+  ],
+  "svgTruncated": false
+ },
+ "our-service": {
+  "node": "2282:6607",
+  "images": {
+   "4c23c029": "4c23c029.jpg",
+   "8bda14e4": "8bda14e4.jpg",
+   "4ae98f83": "4ae98f83.png",
+   "bf24945b": "bf24945b.jpg",
+   "d140dee1": "d140dee1.jpg",
+   "d61f33c0": "d61f33c0.jpg",
+   "db57f625": "db57f625.jpg",
+   "040b488b": "040b488b.jpg",
+   "19c97dd1": "19c97dd1.jpg",
+   "6cdc8e2d": "6cdc8e2d.jpg",
+   "6f5c1359": "6f5c1359.jpg",
+   "331afc3d": "331afc3d.jpg",
+   "ee151678": "ee151678.png"
+  },
+  "svgs": [
+   "icon-01.svg",
+   "icon-02.svg",
+   "icon-03.svg",
+   "icon-04.svg",
+   "icon-05.svg",
+   "icon-06.svg",
+   "icon-07.svg",
+   "icon-08.svg",
+   "icon-09.svg",
+   "icon-10.svg",
+   "icon-11.svg",
+   "icon-12.svg",
+   "icon-13.svg",
+   "icon-14.svg",
+   "icon-15.svg",
+   "icon-16.svg",
+   "icon-17.svg",
+   "icon-18.svg",
+   "icon-19.svg",
+   "icon-20.svg"
+  ],
+  "svgTruncated": true
+ }
+}
