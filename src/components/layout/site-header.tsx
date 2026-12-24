@@ -1,10 +1,12 @@
 import Image from "next/image";
 import Link from "next/link";
 import { MenuLinks, NavPills } from "./nav-links";
+import { ThemeToggle } from "./theme-toggle";
 import { cn } from "@/lib/utils";
 
 // Figma "Header - FLOATING PILL NAVBAR" (node 2210:1622 home, 2282:7588 inner pages).
-// Home overlaps the content by 18px; inner pages don't. Nav links come from nav-links.tsx (per page).
+// Home overlaps the content by 18px (11px in the dark frame, 2210:787); inner pages don't. Nav links come from
+// nav-links.tsx (per page). Home also gets the light/dark toggle and, in dark, the logo on black (2211:1664).
 
 function ArrowForwardIcon() {
   return (
@@ -16,9 +18,9 @@ function ArrowForwardIcon() {
 
 export function SiteHeader({ overlap = false }: { overlap?: boolean }) {
   return (
-    <header className={cn("relative z-10 px-5", overlap && "-mb-[18px]")}>
+    <header className={cn("relative z-10 px-5", overlap && "-mb-[18px] dark:-mb-[11px]")}>
       <div className="mx-auto max-w-[1240px] md:px-6">
-        <div className="flex items-center justify-between gap-4 rounded-full border border-border-soft bg-card/95 px-5 py-3 shadow-elevated backdrop-blur-xl">
+        <div className="flex items-center justify-between gap-4 rounded-full border border-border-soft bg-card/95 px-5 py-3 shadow-elevated backdrop-blur-xl dark:bg-card/90">
           <Link href="/" className="min-w-0 shrink">
             <Image
               src="/images/wakeel-connect-logo.png"
@@ -26,13 +28,24 @@ export function SiteHeader({ overlap = false }: { overlap?: boolean }) {
               width={186}
               height={60}
               priority
-              className="aspect-[31/10] h-auto w-[186px]"
+              className="aspect-[31/10] h-auto w-[186px] dark:hidden"
             />
+            {overlap && (
+              <Image
+                src="/images/home/wakeel-connect-logo-dark.png"
+                alt="Wakeel Connect"
+                width={182}
+                height={53}
+                priority
+                className="hidden aspect-[182/53] h-auto w-[182px] dark:block"
+              />
+            )}
           </Link>
 
           <NavPills />
 
           <div className="flex shrink-0 items-center gap-2.5">
+            {overlap && <ThemeToggle />}
             <Link href="/login" className="hidden px-3 py-1.5 text-xs font-semibold text-body-strong sm:block">
               Log in
             </Link>

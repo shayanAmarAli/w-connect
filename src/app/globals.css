@@ -2,7 +2,9 @@
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 
-@custom-variant dark (&:is(.dark *));
+/* Dark mode exists only for Home (Figma "Wakeel Connect V2 (Dark Mode)", node 2210:3): the theme script in the root
+   layout sets data-theme on <html>, and dark: styles apply only inside the Home wrapper [data-home]. */
+@custom-variant dark (&:where([data-theme="dark"] [data-home], [data-theme="dark"] [data-home] *));
 
 @theme inline {
     --font-sans: var(--font-inter);
@@ -20,7 +22,7 @@
     --color-photo-well: var(--photo-well);
     --color-avatar-well: var(--avatar-well);
     --color-chevron: var(--chevron);
-    --shadow-panel: 0 12px 35px -4px rgb(16 56 38 / 0.08);
+    --shadow-panel: var(--sh-panel);
     /* Inner-page palette (Find a wakeel, Our Service, For Lawyers, Blogs), exact Figma fills. */
     --color-page-inner: #f2fcf2;
     --color-surface-low: #ecf6ed;
@@ -58,10 +60,10 @@
     --color-m-ok-bright: #4ade80;
     --color-m-hero-end: #0c1914;
     /* Exact Figma drop shadows; Figma's 0 1 2 #000/5% is Tailwind's built-in shadow-xs. */
-    --shadow-brand: 0 4px 14px 0 rgb(0 104 55 / 0.22);
-    --shadow-card: 0 4px 20px -2px rgb(16 56 38 / 0.06);
-    --shadow-elevated: 0 10px 35px 0 rgb(15 23 21 / 0.08);
-    --shadow-elevated-lg: 0 24px 60px 0 rgb(15 23 21 / 0.08);
+    --shadow-brand: var(--sh-brand);
+    --shadow-card: var(--sh-card);
+    --shadow-elevated: var(--sh-elevated);
+    --shadow-elevated-lg: var(--sh-elevated-lg);
     --color-sidebar-ring: var(--sidebar-ring);
     --color-sidebar-border: var(--sidebar-border);
     --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -129,6 +131,11 @@
     --photo-well: #f5f5f5;
     --avatar-well: #e5e5e5;
     --chevron: #6b7280;
+    --sh-brand: 0 4px 14px 0 rgb(0 104 55 / 0.22);
+    --sh-card: 0 4px 20px -2px rgb(16 56 38 / 0.06);
+    --sh-elevated: 0 10px 35px 0 rgb(15 23 21 / 0.08);
+    --sh-elevated-lg: 0 24px 60px 0 rgb(15 23 21 / 0.08);
+    --sh-panel: 0 12px 35px -4px rgb(16 56 38 / 0.08);
     --chart-1: oklch(0.87 0 0);
     --chart-2: oklch(0.556 0 0);
     --chart-3: oklch(0.439 0 0);
@@ -142,6 +149,52 @@
     --sidebar-accent-foreground: oklch(0.205 0 0);
     --sidebar-border: oklch(0.922 0 0);
     --sidebar-ring: oklch(0.708 0 0);
+}
+
+/* Wakeel Connect V2 (Dark Mode) tokens, read from Figma node 2210:3 (light → dark colour mapping of the same layers).
+   Per-element differences the tokens can't express are dark: classes in the Home components. */
+[data-theme="dark"] [data-home] {
+    color-scheme: dark;
+    --background: #0e1211;
+    --foreground: #ffffff;
+    --card: #161b19;
+    --card-foreground: #ffffff;
+    --popover: #161b19;
+    --popover-foreground: #ffffff;
+    --primary: #2ce080;
+    --primary-foreground: #0e1211;
+    --secondary: rgb(255 255 255 / 0.05);
+    --secondary-foreground: #ffffff;
+    --muted: rgb(255 255 255 / 0.05);
+    --muted-foreground: rgb(255 255 255 / 0.5);
+    --accent: rgb(44 224 128 / 0.15);
+    --accent-foreground: #2ce080;
+    --border: rgb(255 255 255 / 0.1);
+    --input: rgb(255 255 255 / 0.15);
+    --ring: #2ce080;
+    --body: rgb(255 255 255 / 0.7);
+    --body-strong: rgb(255 255 255 / 0.8);
+    --border-soft: rgb(255 255 255 / 0.1);
+    --border-subtle: rgb(255 255 255 / 0.1);
+    --glow: #0b2b1e;
+    --band: #0b2b1e;
+    --band-mid: #12211a;
+    --band-mid-strong: #161b19;
+    --stage: #0a0d0c;
+    --star: #2ce080;
+    --photo-well: rgb(0 0 0 / 0.6);
+    --avatar-well: rgb(0 0 0 / 0.4);
+    --sh-brand: 0 0 30px 0 rgb(44 224 128 / 0.35);
+    --sh-card: 0 0 #0000;
+    --sh-elevated: 0 12px 40px 0 rgb(0 0 0 / 0.6);
+    --sh-elevated-lg: 0 30px 90px 0 rgb(0 0 0 / 0.8);
+    --sh-panel: 0 25px 80px 0 rgb(0 0 0 / 0.8);
+}
+
+/* Behind Home in dark mode (overscroll, short viewports) the page shows the dark background too. */
+html[data-theme="dark"]:has([data-home]),
+html[data-theme="dark"]:has([data-home]) body {
+    background: #0e1211;
 }
 
 /* Inner-page look (Find a wakeel, Our Service, For Lawyers, Blogs: nodes 2282:2621/6607/7638/8285).

@@ -7,8 +7,8 @@ import { BRIEF_CATEGORIES } from "@/content/form-options";
 // Fields from Figma (node 2210:1497). No submission endpoint is defined yet, so submit is held in the browser:
 // a brief must not be sent anywhere (or put in the URL) until the backend for it exists.
 const field =
-  "w-full rounded-xl border border-border bg-background px-3.5 text-xs text-foreground shadow-xs placeholder:text-muted-foreground/60 focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none";
-const label = "text-xs font-semibold text-body-strong";
+  "w-full rounded-xl border border-border bg-background dark:border-white/15 dark:bg-card dark:shadow-none px-3.5 text-xs text-foreground shadow-xs placeholder:text-muted-foreground/60 focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none";
+const label = "text-xs font-semibold text-body-strong dark:text-white/70";
 
 export function BriefForm() {
   return (

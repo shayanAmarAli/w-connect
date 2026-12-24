@@ -39,7 +39,7 @@ export function useNav() {
 export function NavPills() {
   const { items, active } = useNav();
   return (
-    <nav aria-label="Main" className="hidden items-center gap-1 rounded-full border border-border-soft bg-secondary p-1.5 xl:flex">
+    <nav aria-label="Main" className="hidden items-center gap-1 rounded-full border border-border-soft bg-secondary p-1.5 xl:flex dark:border-white/5 dark:bg-black/40">
       {items.map((item) => {
         const current = active === item.href || active.startsWith(item.href + "/");
         return (

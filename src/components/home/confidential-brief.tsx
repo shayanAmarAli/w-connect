@@ -10,11 +10,12 @@ const PROMISES = [
 
 export function ConfidentialBrief() {
   return (
-    <section id="post-brief" className="scroll-mt-6 bg-card px-5 py-12 md:px-13 md:py-16 lg:py-24">
-      <div className="mx-auto max-w-[1176px] rounded-[36px] border border-border bg-background p-6 shadow-panel md:p-12">
+    <section id="post-brief" className="relative scroll-mt-6 overflow-hidden bg-card px-5 py-12 md:px-13 md:py-16 lg:py-24 dark:bg-background">
+      <div aria-hidden className="pointer-events-none absolute top-[177px] left-[976px] hidden size-96 rounded-full bg-primary/10 blur-[130px] dark:block" />
+      <div className="relative mx-auto max-w-[1176px] rounded-[36px] border border-border bg-background p-6 shadow-panel md:p-12 dark:border-white/15 dark:bg-card">
         <div className="grid items-start gap-10 xl:grid-cols-12">
           <div className="flex flex-col gap-5 xl:col-span-6">
-            <p className="inline-flex items-center gap-2 self-start rounded-full border border-primary/20 bg-accent px-3.5 py-1.5 text-xs font-bold text-primary">
+            <p className="inline-flex items-center gap-2 self-start rounded-full border border-primary/20 bg-accent px-3.5 py-1.5 text-xs font-bold text-primary dark:border-primary/30">
               <LockIcon width={10} />
               Confidential Client Intake
             </p>
@@ -39,7 +40,7 @@ export function ConfidentialBrief() {
             </ul>
           </div>
 
-          <div className="flex flex-col gap-4 rounded-3xl border border-border bg-card p-6 shadow-card md:p-8 xl:col-span-6">
+          <div className="flex flex-col gap-4 rounded-3xl border border-border bg-card p-6 shadow-card md:p-8 xl:col-span-6 dark:border-white/15 dark:bg-background dark:shadow-xl">
             <h3 className="font-heading text-lg font-bold text-foreground">Post Confidential Case Brief</h3>
             <p className="text-xs text-muted-foreground">Direct delivery to verified Pakistani advocates only</p>
             <BriefForm />

@@ -26,16 +26,16 @@ export function Hero() {
     <section className="relative overflow-hidden px-5 pt-20 pb-24">
       <div
         aria-hidden
-        className="pointer-events-none absolute top-10 left-1/2 h-[360px] w-[720px] -translate-x-1/2 rounded-full bg-accent/70 blur-[130px]"
+        className="pointer-events-none absolute top-10 left-1/2 h-[360px] w-[720px] -translate-x-1/2 rounded-full bg-accent/70 blur-[130px] dark:h-[350px] dark:w-[700px] dark:bg-primary/10"
       />
       <div
         aria-hidden
-        className="pointer-events-none absolute top-36 -left-32 size-80 rounded-full bg-glow/60 blur-[120px]"
+        className="pointer-events-none absolute top-36 -left-32 size-80 rounded-full bg-glow/60 blur-[120px] dark:bg-glow"
       />
 
       <div className="relative mx-auto flex max-w-[1240px] flex-col items-center gap-14 md:px-8">
         <div className="flex max-w-4xl flex-col items-center text-center">
-          <p className="inline-flex items-center gap-2 rounded-full border border-primary/20 bg-accent px-4 py-1.5 text-[11px] leading-4 font-bold tracking-widest text-primary uppercase">
+          <p className="inline-flex items-center gap-2 rounded-full border border-primary/20 bg-accent px-4 py-1.5 dark:border-primary/30 text-[11px] leading-4 font-bold tracking-widest text-primary uppercase">
             <span className="size-2 rounded-full bg-primary" aria-hidden />
             A Legal Tech Marketplace • Pakistan
           </p>
@@ -44,7 +44,7 @@ export function Hero() {
             <span className="block">Legal Representation</span>
             You Can{" "}
             <span className="relative isolate inline-block text-primary">
-              <span aria-hidden className="absolute top-[1.05em] left-0 -z-10 h-2 w-full rounded-full bg-accent" />
+              <span aria-hidden className="absolute top-[1.05em] left-0 -z-10 h-2 w-full rounded-full bg-accent dark:top-[1.078em] dark:h-1.5 dark:bg-primary/30" />
               Truly Trust
             </span>
           </h1>
@@ -64,7 +64,7 @@ export function Hero() {
             </a>
             <a
               href="#post-brief"
-              className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-7 py-3.5 font-heading text-sm font-semibold text-foreground shadow-xs transition-colors hover:bg-muted focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
+              className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-7 py-3.5 font-heading text-sm font-semibold text-foreground shadow-xs transition-colors hover:bg-muted dark:border-white/15 dark:bg-white/5 dark:shadow-none dark:backdrop-blur-md focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
             >
               <span className="text-primary">
                 <LockIcon />

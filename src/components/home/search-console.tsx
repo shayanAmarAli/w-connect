@@ -47,7 +47,7 @@ function SearchIcon() {
 function SelectField({ id, label, icon, options, span }: { id: string; label: string; icon: React.ReactNode; options: readonly string[]; span: string }) {
   return (
     <div className={`flex flex-col gap-1.5 ${span}`}>
-      <label htmlFor={id} className="flex items-center gap-1.5 text-xs font-semibold text-body">
+      <label htmlFor={id} className="flex items-center gap-1.5 text-xs font-semibold text-body dark:text-white/60">
         <span className="text-primary">{icon}</span>
         {label}
       </label>
@@ -55,8 +55,8 @@ function SelectField({ id, label, icon, options, span }: { id: string; label: st
         id={id}
         name={id}
         options={options}
-        className="rounded-2xl border border-border bg-card py-3 pr-4 pl-4 text-sm text-foreground shadow-xs focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
-        icon={<span className="flex text-muted-foreground"><ChevronIcon /></span>}
+        className="rounded-2xl border border-border bg-card py-3 pr-4 pl-4 text-sm text-foreground shadow-xs focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none dark:border-white/20 dark:bg-background dark:shadow-none"
+        icon={<span className="flex text-muted-foreground dark:text-white/60"><ChevronIcon /></span>}
       />
     </div>
   );
@@ -65,13 +65,13 @@ function SelectField({ id, label, icon, options, span }: { id: string; label: st
 export function SearchConsole() {
   return (
     <section className="bg-background px-5 py-12 md:px-13">
-      <div className="mx-auto flex max-w-[1176px] flex-col gap-5 rounded-3xl border border-border bg-card p-6 shadow-card md:p-8">
+      <div className="mx-auto flex max-w-[1176px] flex-col gap-5 rounded-3xl border border-border bg-card p-6 shadow-card md:p-8 dark:border-white/15 dark:shadow-[0_20px_60px_0_rgb(0_0_0/0.6)]">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <h2 className="flex items-center gap-2 font-heading text-base font-bold text-foreground">
             <span className="size-2.5 rounded-full bg-primary" aria-hidden />
             Find Legal Counsel by Jurisdiction &amp; Matter
           </h2>
-          <p className="rounded-full border border-primary/20 bg-accent px-3 py-1 text-xs font-semibold text-primary">
+          <p className="rounded-full border border-primary/20 bg-accent px-3 py-1 text-xs font-semibold text-primary dark:border-primary/30">
             Real-time provincial Bar query
           </p>
         </div>
@@ -90,12 +90,12 @@ export function SearchConsole() {
         </form>
 
         <div className="flex flex-wrap items-center gap-2 border-t border-border-subtle pt-4">
-          <span className="text-xs font-medium text-body-strong">Trending searches:</span>
+          <span className="text-xs font-medium text-body-strong dark:text-white/70">Trending searches:</span>
           {TRENDING.map((term) => (
             <Link
               key={term}
               href={`/find-a-wakeel?q=${encodeURIComponent(term)}`}
-              className="rounded-full border border-border bg-secondary px-3 py-1 text-xs text-body-strong transition-colors hover:bg-accent"
+              className="rounded-full border border-border bg-secondary px-3 py-1 text-xs text-body-strong transition-colors hover:bg-accent dark:text-white/90"
             >
               {term}
             </Link>

@@ -77,11 +77,12 @@ function ShieldPersonIcon() {
 
 export function Directorate() {
   return (
-    <section className="border-b border-border-soft bg-secondary px-5 py-12 md:py-16 lg:py-20">
-      <div className="mx-auto flex max-w-[1240px] flex-col gap-10 md:px-8">
+    <section className="relative overflow-hidden border-b border-border-soft bg-secondary px-5 py-12 md:py-16 lg:py-20 dark:bg-background dark:lg:py-14">
+      <div aria-hidden className="pointer-events-none absolute top-[275.8px] -left-20 hidden size-96 rounded-full bg-primary/10 blur-[130px] dark:block" />
+      <div className="relative mx-auto flex max-w-[1240px] flex-col gap-10 md:px-8">
         <div className="flex flex-wrap items-end justify-between gap-6">
           <div className="flex max-w-3xl flex-col gap-3">
-            <p className="inline-flex items-center gap-2 self-start rounded-full border border-primary/20 bg-accent px-3.5 py-1.5 text-[11px] leading-4 font-bold tracking-widest text-primary uppercase">
+            <p className="inline-flex items-center gap-2 self-start rounded-full border border-primary/20 bg-accent px-3.5 py-1.5 dark:border-primary/30 text-[11px] leading-4 font-bold tracking-widest text-primary uppercase">
               <span className="size-2 rounded-full bg-primary" aria-hidden />
               Institutional Directorate • Owned &amp; Governed by WakeelConnect
             </p>
@@ -93,7 +94,7 @@ export function Directorate() {
               WakeelConnect’s permanent in-house bench of seasoned Bar leaders and constitutional advocates.
             </p>
           </div>
-          <p className="inline-flex items-center gap-2 rounded-2xl border border-border bg-card px-4 py-2 text-xs font-medium text-body-strong shadow-card">
+          <p className="inline-flex items-center gap-2 rounded-2xl border border-border bg-card px-4 py-2 text-xs font-medium text-body-strong shadow-card dark:border-white/15 dark:font-normal">
             <span className="text-primary">
               <ShieldCheckIcon />
             </span>
@@ -105,7 +106,7 @@ export function Directorate() {
           {LEADERS.map((leader) => (
             <li
               key={leader.name}
-              className="flex flex-col justify-between rounded-3xl border border-border bg-card p-5 shadow-card"
+              className="flex flex-col justify-between rounded-3xl border border-border bg-card p-5 shadow-card dark:border-white/15 dark:shadow-xl"
             >
               <div className="flex flex-col gap-4">
                 <div className="relative h-48 overflow-hidden rounded-2xl bg-photo-well">
@@ -116,8 +117,8 @@ export function Directorate() {
                     sizes="(min-width: 1024px) 237px, (min-width: 640px) 50vw, 100vw"
                     className="object-cover grayscale"
                   />
-                  <div aria-hidden className="absolute inset-0 bg-linear-to-t from-black/60 via-black/0 to-black/0" />
-                  <span className="absolute top-3 left-3 inline-flex items-center gap-1.5 rounded-full border border-primary/20 bg-white/90 px-2.5 py-1 text-[10px] leading-[15px] font-bold tracking-wider text-primary uppercase shadow-xs backdrop-blur-md">
+                  <div aria-hidden className="absolute inset-0 bg-linear-to-t from-black/60 via-black/0 to-black/0 dark:from-black/80" />
+                  <span className="absolute top-3 left-3 inline-flex items-center gap-1.5 rounded-full border border-primary/20 bg-white/90 px-2.5 py-1 dark:border-primary/40 dark:bg-black/70 text-[10px] leading-[15px] font-bold tracking-wider text-primary uppercase shadow-xs backdrop-blur-md">
                     <span className="size-1.5 rounded-full bg-primary" aria-hidden />
                     {leader.tag}
                   </span>
@@ -130,10 +131,10 @@ export function Directorate() {
                     <h3 className="font-heading text-base font-bold text-foreground">{leader.name}</h3>
                     <p className="text-xs font-semibold text-primary">{leader.role}</p>
                   </div>
-                  <p className="text-xs leading-relaxed text-body">{leader.bio}</p>
-                  <div className="flex items-center justify-between gap-4 border-t border-border-subtle pt-2">
+                  <p className="text-xs leading-relaxed text-body dark:text-white/60">{leader.bio}</p>
+                  <div className="flex items-center justify-between gap-4 border-t border-border-subtle pt-2 dark:pt-1">
                     <span className="font-mono text-[11px] leading-[16.5px] text-muted-foreground">{leader.roll}</span>
-                    <span className="text-[11px] leading-[16.5px] font-bold text-primary">{leader.badge}</span>
+                    <span className="text-[11px] leading-[16.5px] font-bold text-primary dark:font-medium">{leader.badge}</span>
                   </div>
                 </div>
               </div>
@@ -147,9 +148,9 @@ export function Directorate() {
           ))}
         </ul>
 
-        <div className="flex flex-col items-start gap-4 rounded-3xl border border-border bg-card p-5 shadow-card md:flex-row md:items-center md:justify-between">
+        <div className="flex flex-col items-start gap-4 rounded-3xl border border-border bg-card p-5 shadow-card md:flex-row md:items-center md:justify-between dark:border-primary/30 dark:bg-linear-to-r dark:from-band-mid dark:via-card dark:to-band">
           <div className="flex min-w-0 flex-1 items-center gap-3.5">
-            <span className="flex size-10 shrink-0 items-center justify-center rounded-full border border-primary/30 bg-accent text-primary">
+            <span className="flex size-10 shrink-0 items-center justify-center rounded-full border border-primary/30 bg-accent text-primary dark:border-primary/40 dark:bg-primary/20">
               <ShieldPersonIcon />
             </span>
             <p className="pr-[13px] text-xs leading-relaxed text-body-strong">
@@ -160,7 +161,7 @@ export function Directorate() {
           </div>
           <Link
             href="/governance-charter"
-            className="inline-flex items-center gap-1.5 rounded-full bg-primary px-4 py-2 text-xs font-bold text-primary-foreground shadow-xs transition-colors hover:bg-primary/90"
+            className="inline-flex items-center gap-1.5 rounded-full bg-primary px-4 py-2 text-xs font-bold text-primary-foreground shadow-xs transition-colors hover:bg-primary/90 dark:shadow-brand"
           >
             Read Governance Charter <ArrowIcon />
           </Link>

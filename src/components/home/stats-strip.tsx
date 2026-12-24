@@ -10,12 +10,12 @@ const STATS = [
 
 export function StatsStrip() {
   return (
-    <section className="border-y border-border-soft bg-card px-5 py-12 md:px-13">
+    <section className="border-y border-border-soft bg-card px-5 py-12 md:px-13 dark:bg-[#121615]">
       <ul className="mx-auto grid max-w-[1176px] grid-cols-2 gap-8 lg:grid-cols-4">
         {STATS.map((stat, i) => (
           <li key={stat.label} className={cn("flex flex-col items-center gap-1 text-center", i > 0 && "lg:border-l lg:border-border-soft")}>
             <p className="font-heading text-5xl leading-none font-extrabold tracking-tight text-foreground">{stat.value}</p>
-            <p className="text-sm font-bold tracking-wider text-primary uppercase">{stat.label}</p>
+            <p className="text-sm font-bold tracking-wider text-primary uppercase dark:font-semibold">{stat.label}</p>
             <p className="text-[11px] leading-[16.5px] text-muted-foreground">{stat.note}</p>
           </li>
         ))}
