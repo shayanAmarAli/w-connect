@@ -12,7 +12,7 @@ Related files:
 | Screen | Look | Shell | Spec data | Built |
 |---|---|---|---|---|
 | Home | Home | A | ✅ complete (earlier reads + read 1) | ✅ 11 of 11 sections, responsive-tested (§10) |
-| Lawyer info modal | Modal | — | ✅ extracted (read 1) | ✅ native `<dialog>` at ÷1.254 sizes; opens only from Danial's card |
+| Lawyer info modal | Modal | — | ✅ extracted (read 1) | ✅ native `<dialog>` at ÷1.254 sizes; opens from every advocate card (Figma content for Danial; others show their card data) |
 | Blogs | Inner | B | ✅ extracted (read 1) | ✅ responsive-tested (§10) |
 | Find a wakeel | Inner | A | ✅ extracted (`read-2`) | ✅ responsive-tested (§10) |
 | Our Service | Inner | A | ✅ extracted (`read-3`) | ✅ responsive-tested (§10) |

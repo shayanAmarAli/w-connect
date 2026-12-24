@@ -4,19 +4,50 @@ import { FigmaIcon } from "@/components/figma-icon";
 import { FormSelect } from "@/components/form-select";
 import { SelectChevronIcon } from "@/components/icons";
 import { ADVOCATE_SORTS } from "@/content/form-options";
-import { AdvocateModal } from "./advocate-modal";
+import { AdvocateModal, type ModalAdvocate } from "./advocate-modal";
 import { DismissibleChip } from "./dismissible-chip";
 import { Pager } from "@/components/pager";
 
 // Figma "Main - RIGHT MAIN CONTENT: DIRECTORY" (2282:2903). Photo crops: Figma crop offsets → object-position.
-// The modal (2282:6528) is designed only for Barrister Danial Jahangir, so only his card opens it.
+// Every card opens the lawyer modal (2282:6528). Figma fills it only for Barrister Danial Jahangir (`modal` below);
+// the others reuse their card data, formatted the way the modal shows it.
 const ADVOCATES = [
-  { name: "Barrister Danial Jahangir", sub: "Advocate High Court • Lahore & Islamabad", badge: "Punjab Bar Verified", status: "Active Now", cred: "Lincoln's Inn, UK", exp: "16+ Yrs Exp", rating: "4.96", matters: "(52 matters)", price: "PKR 7,500", per: " / 45m", tags: ["Corporate & SECP", "Arbitration", "M&A Due Diligence"], photo: "9c3f9c75.jpg", pos: "50% 13.7%", modal: true },
+  { name: "Barrister Danial Jahangir", sub: "Advocate High Court • Lahore & Islamabad", badge: "Punjab Bar Verified", status: "Active Now", cred: "Lincoln's Inn, UK", exp: "16+ Yrs Exp", rating: "4.96", matters: "(52 matters)", price: "PKR 7,500", per: " / 45m", tags: ["Corporate & SECP", "Arbitration", "M&A Due Diligence"], photo: "9c3f9c75.jpg", pos: "50% 13.7%",
+    modal: {
+      photo: "/images/modal/95ccee2b.jpg",
+      photoPos: "50% 50%",
+      credential: "Lincoln's Inn, UK",
+      sub: "Advocate High Court • Punjab Bar Council Roll # SC-9481",
+      verified: { title: "Punjab Bar Council Roll # SC-9481 (Verified)", detail: "Mall Road Chambers, Lahore & Islamabad Principal Seat" },
+      areas: ["Corporate & SECP", "International Arbitration", "EPC & Infrastructure Contracts", "M&A Due Diligence", "Shareholder Litigation"],
+      bio: "Specialized in commercial contract disputes, SECP regulatory filings, corporate debt restructuring, and cross-border joint ventures before the Lahore and Islamabad High Courts. Represents leading domestic conglomerates and foreign joint venture entities with proven tribunal and appellate trial expertise.",
+      availability: { value: "Available Tomorrow", note: "(Video Call & In-Chamber)" },
+      languages: { value: "English, Urdu, Punjabi", note: "Formal Appellate English" },
+    } satisfies Partial<ModalAdvocate>,
+  },
   { name: "Syeda Amina Kazmi", sub: "Advocate High Court • Karachi & Islamabad", badge: "Sindh Bar Roll Verified", status: "Slot 4:30 PM", cred: "LL.M (London)", exp: "14+ Yrs Exp", rating: "4.92", matters: "(44 matters)", price: "PKR 8,500", per: " / 45m", tags: ["SECP Appellate", "Shareholder Pacts", "Fintech Advisory"], photo: "d369e40d.jpg", pos: "50% 50%" },
   { name: "Sardar Ali Khan", sub: "Advocate Supreme Court • Blue Area, ICT", badge: "Supreme Court Roll", status: "Senior ASC", cred: "Senior ASC", exp: "20+ Yrs Exp", rating: "5.0", matters: "(78 matters)", price: "PKR 15,000", per: " / Brief", tags: ["Constitutional", "Energy Disputes", "Banking Syndicates"], photo: "841e08c2.jpg", pos: "50% 50%" },
   { name: "Ch. Tariq Mehmood Bajwa", sub: "Advocate High Court • High Court Bar, Lahore", badge: "Punjab Bar Roll # PBC-1804", status: "Bar Member", cred: "Civil & Corporate", exp: "22+ Yrs Exp", rating: "4.88", matters: "(65 matters)", price: "PKR 6,000", per: " / 30m", tags: ["Property Provenance", "Commercial Tenancy", "Civil Injunctions"], photo: "c198dba6.jpg", pos: "50% 21.4%" },
 ];
 const ACTIVE = ["Corporate & SECP", "High Court Advocate", "Video Available"];
+
+type Advocate = (typeof ADVOCATES)[number];
+// "16+ Yrs Exp" → "16+ Years Experience", " / 45m" → "/ 45 mins": the card's data in the modal's wording.
+const toModal = (a: Advocate): ModalAdvocate => ({
+  name: a.name,
+  sub: a.sub,
+  photo: `/images/find-a-wakeel/${a.photo}`,
+  photoPos: a.pos,
+  credential: a.cred,
+  experience: a.exp.replace("Yrs Exp", "Years Experience"),
+  verified: { title: a.badge },
+  rating: a.rating,
+  matters: a.matters,
+  areas: a.tags,
+  price: a.price,
+  per: a.per.trim().replace(/(\d+)m$/, "$1 mins"),
+  ...("modal" in a ? a.modal : {}),
+});
 const exploreClass = "flex w-full items-center justify-between rounded-xl bg-surface px-4 py-2.5 font-heading text-xs font-bold tracking-[0.2px] text-foreground shadow-xs hover:bg-surface-high";
 
 export function Results() {
@@ -107,13 +138,7 @@ export function Results() {
                   ))}
                 </ul>
               </div>
-              {a.modal ? (
-                <AdvocateModal triggerClassName={exploreClass} trigger={<>Explore Details <FigmaIcon id="2282:2996" /></>} />
-              ) : (
-                <Link href="/find-a-wakeel" className={exploreClass}>
-                  Explore Details <FigmaIcon id="2282:2996" />
-                </Link>
-              )}
+              <AdvocateModal advocate={toModal(a)} triggerClassName={exploreClass} trigger={<>Explore Details <FigmaIcon id="2282:2996" /></>} />
             </div>
           </li>
         ))}
