@@ -89,7 +89,7 @@ The inner pages also use surface tones `#ECF6ED`, `#E6F1E7`, `#E1EBE1`, pills `#
 
 Routing: `app/(shell-a)/` serves Home (header overlaps the hero). `app/(shell-a-inner)/` serves `find-a-wakeel/` and `services/` (same header, not overlapping). `app/(shell-b)/` serves `for-lawyers/` and `blogs/` with a sticky blurred header band and the footer inside a `#ECF6ED` band. Inner pages wrap their content in `<main data-look="inner">`. Icons on the inner screens render by Figma layer id through `FigmaIcon` (`src/content/figma-icons.json`).
 
-Header and footer links already point at planned URLs. These have no Figma design yet and return 404 until one exists ("How it works" points at the Our Service section `/services#how-it-works` instead): `/practice-areas` (+ 4 sub-pages), `/bar-verification`, `/login`, `/sanad-audit-criteria`, `/about`, `/privacy`, `/terms`, `/bar-roll-compliance`, `/governance-charter`.
+Header and footer links already point at planned URLs. These have no Figma design yet and return 404 (the branded page in `app/not-found.tsx`, built from Home's existing styles since Figma has no 404 design) until one exists ("How it works" points at the Our Service section `/services#how-it-works` instead): `/practice-areas` (+ 4 sub-pages), `/bar-verification`, `/login`, `/sanad-audit-criteria`, `/about`, `/privacy`, `/terms`, `/bar-roll-compliance`, `/governance-charter`.
 
 **Content to replace before launch:** the home photos in Figma are low resolution (the hero photo is 351×256 shown at 981×715; card photos are 512px wide). Figma also reuses Syeda Amina Kazmi's photo for Aiman Farooq. The search dropdowns have only the value Figma shows, so the full option lists are needed.
 
